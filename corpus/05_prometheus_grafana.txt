@@ -1,0 +1,13 @@
+Prometheus and Grafana for ML Monitoring
+
+Prometheus is an open-source monitoring system that collects time-series metrics by scraping HTTP endpoints. It was originally built at SoundCloud and is now a graduated CNCF project. Grafana is the dominant open-source dashboarding tool used to visualize Prometheus data.
+
+Prometheus uses a pull model: the Prometheus server periodically scrapes a /metrics endpoint exposed by each target service. Targets are discovered statically through configuration or dynamically through service discovery integrations with Kubernetes, Consul, and others.
+
+There are four core metric types in Prometheus. Counter is a monotonically increasing value such as total requests served. Gauge is a value that can go up and down such as memory usage. Histogram samples observations into buckets and is the standard way to track request latency. Summary is similar to Histogram but computes quantiles client-side.
+
+For ML services, the metrics typically tracked include request rate, request latency at p50/p95/p99, error rate, model prediction distribution, input feature drift, and GPU/CPU utilization. Custom metrics for prediction confidence, batch size, and model version are added with the prometheus_client library.
+
+PromQL is the query language used to slice and aggregate metrics. A common query for p95 latency over five minutes is histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])). PromQL supports rate, sum, avg, by, and many other operators.
+
+Alertmanager is the companion component that handles alerts fired by Prometheus rules. Alerts can be routed to Slack, PagerDuty, email, or webhooks based on labels and severity. For ML systems, common alert conditions include latency above SLO, error rate above threshold, and significant drops in prediction confidence.

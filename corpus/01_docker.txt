@@ -1,0 +1,13 @@
+Docker for MLOps
+
+Docker is a containerization platform that packages applications and their dependencies into portable, isolated units called containers. In MLOps, Docker is the foundation for reproducible model deployment because it eliminates the "it works on my machine" problem.
+
+A Dockerfile is a text file that contains instructions for building a container image. Common Dockerfile instructions include FROM (base image), RUN (execute commands during build), COPY (copy files into image), WORKDIR (set working directory), EXPOSE (declare ports), and CMD (default command when container starts).
+
+For ML workloads, a typical Dockerfile starts from a Python base image such as python:3.11-slim, copies a requirements.txt, runs pip install, and copies the model artifacts and serving code. GPU workloads use NVIDIA's CUDA base images such as nvidia/cuda:12.2.0-runtime-ubuntu22.04.
+
+Docker images are layered and cached, which means rebuilds are fast when only application code changes. The recommended pattern is to copy and install dependencies before copying source code, so that dependency layers stay cached across builds.
+
+Docker Compose is a tool for defining multi-container applications using a YAML file. In ML stacks it is commonly used to spin up a model server, a database, a vector store, and a monitoring container together with a single "docker compose up" command.
+
+Best practices for ML containers include pinning base image versions, using multi-stage builds to keep images small, running as a non-root user, and never baking secrets or large datasets directly into the image.

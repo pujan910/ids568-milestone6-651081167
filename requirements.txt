@@ -1,0 +1,9 @@
+# Milestone 6 pinned dependencies. Python 3.10+ required.
+numpy==2.4.4
+pandas==3.0.2
+tqdm==4.67.3
+sentence-transformers==5.4.1
+transformers==5.5.4
+torch>=2.4
+ollama==0.6.1
+faiss-cpu==1.13.2

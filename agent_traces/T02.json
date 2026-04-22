@@ -1,0 +1,69 @@
+{
+  "task_id": "T02",
+  "task": "Find and summarize what Kubernetes HPA is used for in ML deployments.",
+  "steps": [
+    {
+      "step_idx": 0,
+      "decision_reasoning": "To gather information about the role of Kubernetes HPA in machine learning (ML) deployments",
+      "chosen_tool": "retriever",
+      "tool_input": "Kubernetes HPA in ML deployments",
+      "tool_output": "[02_kubernetes.txt] (score=0.711)\nnetwork. A ClusterIP service is internal to the cluster, a NodePort service exposes a port on every node, and a LoadBalancer service provisions an external load balancer. For ML inference APIs, LoadBalancer services or an Ingress controller are typically used. Horizontal Pod Autoscaler (HPA) automatically scales the number of Pod replicas based on CPU, memory, or custom metrics such as request latency or queue length. This is critical for inference workloads with bursty traffic patterns. Kubernetes resources are declared in YAML manifests and applied with \"kubectl apply -f\". A typical ML deployment manifest specifies the container image, resource requests and limits for CPU/memory/GPU, environment variables, liveness and readiness probes, and a Service to expose the model. KServe and Seldon Core\n\n[02_kubernetes.txt] (score=0.677)\nKubernetes for ML Deployment Kubernetes, often abbreviated as K8s, is an open-source container orchestration platform originally developed by Google. It automates deployment, scaling, and management of containerized applications across clusters of machines. The core building block in Kubernetes is the Pod, which is one or more tightly coupled containers that share storage and network. Pods are usually managed by higher-level objects: Deployments handle stateless workloads with rolling updates, StatefulSets handle stateful workloads such as databases, and Jobs handle one-off batch tasks such as training runs. Services expose Pods to the network. A ClusterIP service is internal to the cluster, a NodePort service exposes a port on every node, and a LoadBalancer service provisions an external load balancer. For ML inference\n\n[02_kubernetes.txt] (score=0.673)\nML deployment manifest specifies the container image, resource requests and limits for CPU/memory/GPU, environment variables, liveness and readiness probes, and a Service to expose the model. KServe and Seldon Core are Kubernetes-native model serving frameworks that add ML-specific features such as canary rollouts, A/B testing, multi-model serving, and standardized inference protocols on top of base Kubernetes.",
+      "tool_metadata": {
+        "n_results": 3,
+        "top_doc": "02_kubernetes.txt",
+        "top_score": 0.711,
+        "retrieved_doc_ids": [
+          "02_kubernetes.txt",
+          "02_kubernetes.txt",
+          "02_kubernetes.txt"
+        ]
+      },
+      "tool_latency_ms": 415.6
+    },
+    {
+      "step_idx": 1,
+      "decision_reasoning": "To find information about Kubernetes HPA in ML deployments",
+      "chosen_tool": "retriever",
+      "tool_input": "[02_kubernetes.txt] (Kubernetes Horizontal Pod Autoscaler)",
+      "tool_output": "[02_kubernetes.txt] (score=0.604)\nnetwork. A ClusterIP service is internal to the cluster, a NodePort service exposes a port on every node, and a LoadBalancer service provisions an external load balancer. For ML inference APIs, LoadBalancer services or an Ingress controller are typically used. Horizontal Pod Autoscaler (HPA) automatically scales the number of Pod replicas based on CPU, memory, or custom metrics such as request latency or queue length. This is critical for inference workloads with bursty traffic patterns. Kubernetes resources are declared in YAML manifests and applied with \"kubectl apply -f\". A typical ML deployment manifest specifies the container image, resource requests and limits for CPU/memory/GPU, environment variables, liveness and readiness probes, and a Service to expose the model. KServe and Seldon Core\n\n[02_kubernetes.txt] (score=0.534)\nKubernetes for ML Deployment Kubernetes, often abbreviated as K8s, is an open-source container orchestration platform originally developed by Google. It automates deployment, scaling, and management of containerized applications across clusters of machines. The core building block in Kubernetes is the Pod, which is one or more tightly coupled containers that share storage and network. Pods are usually managed by higher-level objects: Deployments handle stateless workloads with rolling updates, StatefulSets handle stateful workloads such as databases, and Jobs handle one-off batch tasks such as training runs. Services expose Pods to the network. A ClusterIP service is internal to the cluster, a NodePort service exposes a port on every node, and a LoadBalancer service provisions an external load balancer. For ML inference\n\n[02_kubernetes.txt] (score=0.465)\nML deployment manifest specifies the container image, resource requests and limits for CPU/memory/GPU, environment variables, liveness and readiness probes, and a Service to expose the model. KServe and Seldon Core are Kubernetes-native model serving frameworks that add ML-specific features such as canary rollouts, A/B testing, multi-model serving, and standardized inference protocols on top of base Kubernetes.",
+      "tool_metadata": {
+        "n_results": 3,
+        "top_doc": "02_kubernetes.txt",
+        "top_score": 0.604,
+        "retrieved_doc_ids": [
+          "02_kubernetes.txt",
+          "02_kubernetes.txt",
+          "02_kubernetes.txt"
+        ]
+      },
+      "tool_latency_ms": 726.6
+    }
+  ],
+  "final_answer": "Horizontal Pod Autoscaler (HPA) in Kubernetes is used for automatically scaling the number of Pod replicas based on CPU, memory, or custom metrics such as request latency or queue length, which is critical for ML inference workloads with bursty traffic patterns. This allows for efficient management and scaling of machine learning models deployed within a Kubernetes cluster. [02_kubernetes.txt] (score=combined: 2.565)",
+  "total_latency_ms": 240080.6,
+  "success": null,
+  "category": "retrieve+summarize",
+  "expected_tools": [
+    "retriever",
+    "summarizer"
+  ],
+  "expected_docs": [
+    "02_kubernetes.txt"
+  ],
+  "grade": {
+    "chosen_tools": [
+      "retriever",
+      "retriever"
+    ],
+    "retrieved_docs": [
+      "02_kubernetes.txt",
+      "02_kubernetes.txt",
+      "02_kubernetes.txt",
+      "02_kubernetes.txt",
+      "02_kubernetes.txt",
+      "02_kubernetes.txt"
+    ],
+    "tool_choice_ok": true,
+    "retrieval_or_refusal_ok": true
+  }
+}

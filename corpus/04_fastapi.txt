@@ -1,0 +1,13 @@
+FastAPI for Model Serving
+
+FastAPI is a modern, high-performance Python web framework based on standard Python type hints. It is built on top of Starlette and Pydantic and is one of the most popular choices for serving machine learning models as REST APIs.
+
+FastAPI generates interactive API documentation automatically using OpenAPI and JSON Schema. The Swagger UI is available at /docs and ReDoc at /redoc by default. Request and response schemas are defined as Pydantic models, which gives both runtime validation and editor autocomplete.
+
+A minimal model-serving endpoint defines a Pydantic input class, a Pydantic output class, and an async POST handler that loads features, runs model.predict, and returns the result. Loading the model once at application startup, rather than per request, is essential for latency.
+
+FastAPI supports both synchronous and asynchronous request handlers. CPU-bound model inference should generally run in a synchronous handler or be offloaded to a thread pool with run_in_threadpool, because async handlers that do blocking work will stall the event loop.
+
+For production, FastAPI applications are run behind an ASGI server such as Uvicorn or Hypercorn, often with multiple worker processes managed by Gunicorn. Typical deployment uses "gunicorn -k uvicorn.workers.UvicornWorker -w 4 main:app".
+
+FastAPI is commonly paired with Prometheus for metrics, structured logging libraries such as structlog or loguru for request logs, and OpenTelemetry for distributed tracing. The prometheus-fastapi-instrumentator package adds standard HTTP metrics with a single line of code.

@@ -1,0 +1,68 @@
+{
+  "task_id": "T10",
+  "task": "Compare canary deployments and shadow deployments for ML models. What is the key difference?",
+  "steps": [
+    {
+      "step_idx": 0,
+      "decision_reasoning": "Retrieve information about the comparison between canary deployments and shadow deployments for ML models.",
+      "chosen_tool": "retriever",
+      "tool_input": "Compare canary deployments and shadow deployments for ML models.",
+      "tool_output": "[06_cicd_ml.txt] (score=0.692)\ncurrent production model. If the new model regresses on any guarded metric, deployment is blocked. Deployment strategies for ML include shadow deployment, where the new model receives traffic in parallel but its predictions are not returned to users; canary deployment, where a small percentage of traffic is routed to the new model; and blue-green deployment, where two identical environments are kept and traffic is switched between them. Infrastructure as Code tools such as Terraform and Pulumi are used to define cloud resources in version-controlled files. This makes ML infrastructure reproducible and auditable, and it integrates naturally with CI/CD pipelines.\n\n[06_cicd_ml.txt] (score=0.581)\nenvironments. DVC, which stands for Data Version Control, is an open-source tool that brings Git-like versioning to large data files and ML pipelines. DVC stores file hashes in Git and the actual data in remote storage such as S3 or GCS. DVC also supports defining pipeline stages in a dvc.yaml file with explicit dependencies and outputs. Model evaluation gates are a key MLOps practice. Before a new model is deployed, automated tests verify that key metrics such as accuracy, F1, calibration, and fairness are within acceptable thresholds compared to the current production model. If the new model regresses on any guarded metric, deployment is blocked. Deployment strategies for ML include shadow deployment, where the new model receives traffic in parallel\n\n[02_kubernetes.txt] (score=0.535)\nML deployment manifest specifies the container image, resource requests and limits for CPU/memory/GPU, environment variables, liveness and readiness probes, and a Service to expose the model. KServe and Seldon Core are Kubernetes-native model serving frameworks that add ML-specific features such as canary rollouts, A/B testing, multi-model serving, and standardized inference protocols on top of base Kubernetes.",
+      "tool_metadata": {
+        "n_results": 3,
+        "top_doc": "06_cicd_ml.txt",
+        "top_score": 0.692,
+        "retrieved_doc_ids": [
+          "06_cicd_ml.txt",
+          "06_cicd_ml.txt",
+          "02_kubernetes.txt"
+        ]
+      },
+      "tool_latency_ms": 630.8
+    },
+    {
+      "step_idx": 1,
+      "decision_reasoning": "[fallback] could not parse planner output (Expecting value: line 1 column 37 (char 36)); defaulting to retriever",
+      "chosen_tool": "retriever",
+      "tool_input": "Compare canary deployments and shadow deployments for ML models. What is the key difference?",
+      "tool_output": "[06_cicd_ml.txt] (score=0.630)\ncurrent production model. If the new model regresses on any guarded metric, deployment is blocked. Deployment strategies for ML include shadow deployment, where the new model receives traffic in parallel but its predictions are not returned to users; canary deployment, where a small percentage of traffic is routed to the new model; and blue-green deployment, where two identical environments are kept and traffic is switched between them. Infrastructure as Code tools such as Terraform and Pulumi are used to define cloud resources in version-controlled files. This makes ML infrastructure reproducible and auditable, and it integrates naturally with CI/CD pipelines.\n\n[06_cicd_ml.txt] (score=0.509)\nenvironments. DVC, which stands for Data Version Control, is an open-source tool that brings Git-like versioning to large data files and ML pipelines. DVC stores file hashes in Git and the actual data in remote storage such as S3 or GCS. DVC also supports defining pipeline stages in a dvc.yaml file with explicit dependencies and outputs. Model evaluation gates are a key MLOps practice. Before a new model is deployed, automated tests verify that key metrics such as accuracy, F1, calibration, and fairness are within acceptable thresholds compared to the current production model. If the new model regresses on any guarded metric, deployment is blocked. Deployment strategies for ML include shadow deployment, where the new model receives traffic in parallel\n\n[02_kubernetes.txt] (score=0.482)\nML deployment manifest specifies the container image, resource requests and limits for CPU/memory/GPU, environment variables, liveness and readiness probes, and a Service to expose the model. KServe and Seldon Core are Kubernetes-native model serving frameworks that add ML-specific features such as canary rollouts, A/B testing, multi-model serving, and standardized inference protocols on top of base Kubernetes.",
+      "tool_metadata": {
+        "n_results": 3,
+        "top_doc": "06_cicd_ml.txt",
+        "top_score": 0.63,
+        "retrieved_doc_ids": [
+          "06_cicd_ml.txt",
+          "06_cicd_ml.txt",
+          "02_kubernetes.txt"
+        ]
+      },
+      "tool_latency_ms": 454.7
+    }
+  ],
+  "final_answer": "The key difference between shadow deployments and canary deployments for ML models is that during a shadow deployment, the new model receives traffic but its predictions are not returned to users, while in a canary deployment, a small percentage of traffic is routed to the new model and its predictions are returned. [06_cicd_ml.txt] (score=0.692), [06_cicd_ml.txt] (score=0.581)",
+  "total_latency_ms": 242251.3,
+  "success": null,
+  "category": "multi-hop",
+  "expected_tools": [
+    "retriever"
+  ],
+  "expected_docs": [
+    "06_cicd_ml.txt"
+  ],
+  "grade": {
+    "chosen_tools": [
+      "retriever",
+      "retriever"
+    ],
+    "retrieved_docs": [
+      "06_cicd_ml.txt",
+      "06_cicd_ml.txt",
+      "02_kubernetes.txt",
+      "06_cicd_ml.txt",
+      "06_cicd_ml.txt",
+      "02_kubernetes.txt"
+    ],
+    "tool_choice_ok": true,
+    "retrieval_or_refusal_ok": true
+  }
+}

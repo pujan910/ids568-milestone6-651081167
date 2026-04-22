@@ -1,0 +1,69 @@
+{
+  "task_id": "T03",
+  "task": "Retrieve the section on drift detection statistical tests and summarize it.",
+  "steps": [
+    {
+      "step_idx": 0,
+      "decision_reasoning": "To gather information about the specific topic of drift detection statistical tests",
+      "chosen_tool": "retriever",
+      "tool_input": "Drift detection statistical tests",
+      "tool_output": "[08_drift_monitoring.txt] (score=0.645)\nbut it is a strong signal to investigate. Concept drift occurs when the relationship between inputs and the target variable changes. The classic example is fraudster behavior evolving in response to detection systems. Concept drift directly degrades model accuracy and usually requires retraining on fresh labels. Statistical tests for drift detection include the Kolmogorov-Smirnov test for continuous features, the Chi-squared test for categorical features, and Population Stability Index, or PSI, which is widely used in credit risk modeling. PSI values below 0.1 typically indicate no significant change, 0.1 to 0.25 indicates moderate change, and above 0.25 indicates significant drift. Open-source monitoring tools include Evidently AI, which generates HTML reports comparing reference and current data; WhyLabs, which provides a hosted observability\n\n[08_drift_monitoring.txt] (score=0.553)\nData Drift and Model Monitoring Once a model is deployed, its performance can degrade over time due to changes in the underlying data, a phenomenon known as drift. There are three main types of drift: data drift, concept drift, and label drift. Data drift, also called covariate shift, occurs when the distribution of input features changes between training and production. For example, a fraud detection model trained before a new payment method launches may see very different transaction patterns afterward. Data drift does not necessarily mean the model is wrong, but it is a strong signal to investigate. Concept drift occurs when the relationship between inputs and the target variable changes. The classic example is fraudster behavior evolving in response\n\n[08_drift_monitoring.txt] (score=0.437)\nindicates moderate change, and above 0.25 indicates significant drift. Open-source monitoring tools include Evidently AI, which generates HTML reports comparing reference and current data; WhyLabs, which provides a hosted observability platform with an open-source profiling library called whylogs; and Arize Phoenix, focused on LLM observability. A production monitoring stack typically tracks four layers: system metrics such as CPU and latency through Prometheus, data quality metrics such as missing rates and schema violations, drift metrics on input features and predictions, and ground-truth performance metrics once labels become available, often with significant delay. Retraining triggers can be schedule-based such as weekly, performance-based such as accuracy below 0.85 for two days, or drift-based such as PSI above 0.25 on key features. The choice",
+      "tool_metadata": {
+        "n_results": 3,
+        "top_doc": "08_drift_monitoring.txt",
+        "top_score": 0.645,
+        "retrieved_doc_ids": [
+          "08_drift_monitoring.txt",
+          "08_drift_monitoring.txt",
+          "08_drift_monitoring.txt"
+        ]
+      },
+      "tool_latency_ms": 521.7
+    },
+    {
+      "step_idx": 1,
+      "decision_reasoning": "Retrieve the full text about drift detection statistical tests",
+      "chosen_tool": "retriever",
+      "tool_input": "[08_drift_monitoring.txt]",
+      "tool_output": "[08_drift_monitoring.txt] (score=0.462)\nbut it is a strong signal to investigate. Concept drift occurs when the relationship between inputs and the target variable changes. The classic example is fraudster behavior evolving in response to detection systems. Concept drift directly degrades model accuracy and usually requires retraining on fresh labels. Statistical tests for drift detection include the Kolmogorov-Smirnov test for continuous features, the Chi-squared test for categorical features, and Population Stability Index, or PSI, which is widely used in credit risk modeling. PSI values below 0.1 typically indicate no significant change, 0.1 to 0.25 indicates moderate change, and above 0.25 indicates significant drift. Open-source monitoring tools include Evidently AI, which generates HTML reports comparing reference and current data; WhyLabs, which provides a hosted observability\n\n[08_drift_monitoring.txt] (score=0.462)\nindicates moderate change, and above 0.25 indicates significant drift. Open-source monitoring tools include Evidently AI, which generates HTML reports comparing reference and current data; WhyLabs, which provides a hosted observability platform with an open-source profiling library called whylogs; and Arize Phoenix, focused on LLM observability. A production monitoring stack typically tracks four layers: system metrics such as CPU and latency through Prometheus, data quality metrics such as missing rates and schema violations, drift metrics on input features and predictions, and ground-truth performance metrics once labels become available, often with significant delay. Retraining triggers can be schedule-based such as weekly, performance-based such as accuracy below 0.85 for two days, or drift-based such as PSI above 0.25 on key features. The choice\n\n[08_drift_monitoring.txt] (score=0.417)\nData Drift and Model Monitoring Once a model is deployed, its performance can degrade over time due to changes in the underlying data, a phenomenon known as drift. There are three main types of drift: data drift, concept drift, and label drift. Data drift, also called covariate shift, occurs when the distribution of input features changes between training and production. For example, a fraud detection model trained before a new payment method launches may see very different transaction patterns afterward. Data drift does not necessarily mean the model is wrong, but it is a strong signal to investigate. Concept drift occurs when the relationship between inputs and the target variable changes. The classic example is fraudster behavior evolving in response",
+      "tool_metadata": {
+        "n_results": 3,
+        "top_doc": "08_drift_monitoring.txt",
+        "top_score": 0.462,
+        "retrieved_doc_ids": [
+          "08_drift_monitoring.txt",
+          "08_drift_monitoring.txt",
+          "08_drift_monitoring.txt"
+        ]
+      },
+      "tool_latency_ms": 485.3
+    }
+  ],
+  "final_answer": "Statistical tests for drift detection include the Kolmogorov-Smirnov test for continuous features, the Chi-squared test for categorical features, and Population Stability Index (PSI), which is widely used in credit risk modeling. PSI values below 0.1 typically indicate no significant change, 0.1 to 0.25 indicate moderate change, and above 0.25 indicate significant drift. Open-source monitoring tools include Evidently AI, WhyLabs, and Arize Phoenix. [08_drift_monitoring.txt] (score=0.645)",
+  "total_latency_ms": 203738.0,
+  "success": null,
+  "category": "retrieve+summarize",
+  "expected_tools": [
+    "retriever",
+    "summarizer"
+  ],
+  "expected_docs": [
+    "08_drift_monitoring.txt"
+  ],
+  "grade": {
+    "chosen_tools": [
+      "retriever",
+      "retriever"
+    ],
+    "retrieved_docs": [
+      "08_drift_monitoring.txt",
+      "08_drift_monitoring.txt",
+      "08_drift_monitoring.txt",
+      "08_drift_monitoring.txt",
+      "08_drift_monitoring.txt",
+      "08_drift_monitoring.txt"
+    ],
+    "tool_choice_ok": true,
+    "retrieval_or_refusal_ok": true
+  }
+}

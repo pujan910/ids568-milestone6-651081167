@@ -1,0 +1,13 @@
+Feature Stores in MLOps
+
+A feature store is a centralized system for managing the features used to train and serve machine learning models. It solves two long-standing problems in ML: training-serving skew and feature reuse across teams.
+
+Feature stores have two main components: an offline store and an online store. The offline store, typically backed by a data warehouse such as BigQuery, Snowflake, or a data lake on S3, holds historical feature values and is used to generate training datasets. The online store, typically a low-latency key-value store such as Redis, DynamoDB, or Cassandra, holds the latest feature values and is queried during online inference.
+
+Feast is the most popular open-source feature store. Tecton is a leading commercial offering. Cloud providers also offer managed feature stores such as Vertex AI Feature Store on GCP and SageMaker Feature Store on AWS.
+
+The key concept in feature stores is point-in-time correctness. When generating training data, the feature store must return the feature value as it was at the moment of the label event, not the current value. This prevents data leakage where future information accidentally leaks into the training set.
+
+Feature definitions in Feast are written in Python and registered with "feast apply". A feature view defines an entity such as user_id, a source such as a Parquet file or a streaming source, and a list of features with their data types and TTL.
+
+Streaming feature pipelines compute features in near real time using systems such as Apache Flink, Spark Structured Streaming, or Kafka Streams. The computed features are written to both the online store for low-latency serving and the offline store for future training.

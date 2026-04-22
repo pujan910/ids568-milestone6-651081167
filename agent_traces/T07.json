@@ -1,0 +1,59 @@
+{
+  "task_id": "T07",
+  "task": "How do I monitor a FastAPI model server with Prometheus? Name the library and the key metric types.",
+  "steps": [
+    {
+      "step_idx": 0,
+      "decision_reasoning": "Retrieve information about monitoring a FastAPI model server with Prometheus",
+      "chosen_tool": "retriever",
+      "tool_input": "FastAPI model server monitoring with Prometheus",
+      "tool_output": "[05_prometheus_grafana.txt] (score=0.624)\nPrometheus and Grafana for ML Monitoring Prometheus is an open-source monitoring system that collects time-series metrics by scraping HTTP endpoints. It was originally built at SoundCloud and is now a graduated CNCF project. Grafana is the dominant open-source dashboarding tool used to visualize Prometheus data. Prometheus uses a pull model: the Prometheus server periodically scrapes a /metrics endpoint exposed by each target service. Targets are discovered statically through configuration or dynamically through service discovery integrations with Kubernetes, Consul, and others. There are four core metric types in Prometheus. Counter is a monotonically increasing value such as total requests served. Gauge is a value that can go up and down such as memory usage. Histogram samples observations into buckets and is\n\n[04_fastapi.txt] (score=0.605)\noften with multiple worker processes managed by Gunicorn. Typical deployment uses \"gunicorn -k uvicorn.workers.UvicornWorker -w 4 main:app\". FastAPI is commonly paired with Prometheus for metrics, structured logging libraries such as structlog or loguru for request logs, and OpenTelemetry for distributed tracing. The prometheus-fastapi-instrumentator package adds standard HTTP metrics with a single line of code.\n\n[04_fastapi.txt] (score=0.568)\nPydantic input class, a Pydantic output class, and an async POST handler that loads features, runs model.predict, and returns the result. Loading the model once at application startup, rather than per request, is essential for latency. FastAPI supports both synchronous and asynchronous request handlers. CPU-bound model inference should generally run in a synchronous handler or be offloaded to a thread pool with run_in_threadpool, because async handlers that do blocking work will stall the event loop. For production, FastAPI applications are run behind an ASGI server such as Uvicorn or Hypercorn, often with multiple worker processes managed by Gunicorn. Typical deployment uses \"gunicorn -k uvicorn.workers.UvicornWorker -w 4 main:app\". FastAPI is commonly paired with Prometheus for metrics, structured logging libraries such as",
+      "tool_metadata": {
+        "n_results": 3,
+        "top_doc": "05_prometheus_grafana.txt",
+        "top_score": 0.624,
+        "retrieved_doc_ids": [
+          "05_prometheus_grafana.txt",
+          "04_fastapi.txt",
+          "04_fastapi.txt"
+        ]
+      },
+      "tool_latency_ms": 518.9
+    },
+    {
+      "step_idx": 1,
+      "decision_reasoning": "To extract key points about monitoring a FastAPI model server with Prometheus [auto-filled summarizer input from previous step output]",
+      "chosen_tool": "summarizer",
+      "tool_input": "[05_prometheus_grafana.txt] (score=0.624)\nPrometheus and Grafana for ML Monitoring Prometheus is an open-source monitoring system that collects time-series metrics by scraping HTTP endpoints. It was originally built at SoundCloud and is now a graduated CNCF project. Grafana is the dominant open-source dashboarding tool used to visualize Prometheus data. Prometheus uses a pull model: the Prometheus server periodically scrapes a /metrics endpoint exposed by each target service. Targets are discovered statically through configuration or dynamically through service discovery integrations with Kubernetes, Consul, and others. There are four core metric types in Prometheus. Counter is a monotonically increasing value such as total requests served. Gauge is a value that can go up and down such as memory usage. Histogram samples observations into buckets and is\n\n[04_fastapi.txt] (score=0.605)\noften with multiple worker processes managed by Gunicorn. Typical deployment uses \"gunicorn -k uvicorn.workers.UvicornWorker -w 4 main:app\". FastAPI is commonly paired with Prometheus for metrics, structured logging libraries such as structlog or loguru for request logs, and OpenTelemetry for distributed tracing. The prometheus-fastapi-instrumentator package adds standard HTTP metrics with a single line of code.\n\n[04_fastapi.txt] (score=0.568)\nPydantic input class, a Pydantic output class, and an async POST handler that loads features, runs model.predict, and returns the result. Loading the model once at application startup, rather than per request, is essential for latency. FastAPI supports both synchronous and asynchronous request handlers. CPU-bound model inference should generally run in a synchronous handler or be offloaded to a thread pool with run_in_threadpool, because async handlers that do blocking work will stall the event loop. For production, FastAPI applications are run behind an ASGI server such as Uvicorn or Hypercorn, often with multiple worker processes managed by Gunicorn. Typical deployment uses \"gunicorn -k uvicorn.workers.UvicornWorker -w 4 main:app\". FastAPI is commonly paired with Prometheus for metrics, structured logging libraries such as",
+      "tool_output": "- Prometheus: An open-source monitoring system that collects time-series metrics by scraping HTTP endpoints, originally built at SoundCloud and now a graduated CNCF project.\n- Grafana: The dominant open-source dashboarding tool used to visualize Prometheus data.\n- Prometheus Usage: Utilizes a pull model where the server periodically scrapes a /metrics endpoint exposed by each target service, with targets discovered statically or dynamically through service discovery integrations.\n- FastAPI: A modern web framework for building APIs that supports both synchronous and asynchronous request handlers. CPU-bound model inference should run in a synchronous handler or be offloaded to a thread pool.\n- Deployment: Typical deployment uses Gunicorn to manage multiple worker processes, with FastAPI applications run behind an ASGI server like Uvicorn or Hypercorn. FastAPI is commonly paired with Prometheus for metrics and structured logging libraries such as structlog or loguru for request logs.",
+      "tool_metadata": {
+        "input_chars": 2181
+      },
+      "tool_latency_ms": 146933.0
+    }
+  ],
+  "final_answer": "To monitor a FastAPI model server with Prometheus, you can use the library called \"prometheus-fastapi-instrumentator\". This package adds standard HTTP metrics with a single line of code to your FastAPI application. The key metric types in Prometheus include Counter (monotonically increasing values like total requests served) and Gauge (values that can go up and down like memory usage).",
+  "total_latency_ms": 300422.6,
+  "success": null,
+  "category": "cross-doc",
+  "expected_tools": [
+    "retriever"
+  ],
+  "expected_docs": [
+    "04_fastapi.txt",
+    "05_prometheus_grafana.txt"
+  ],
+  "grade": {
+    "chosen_tools": [
+      "retriever",
+      "summarizer"
+    ],
+    "retrieved_docs": [
+      "05_prometheus_grafana.txt",
+      "04_fastapi.txt",
+      "04_fastapi.txt"
+    ],
+    "tool_choice_ok": true,
+    "retrieval_or_refusal_ok": true
+  }
+}

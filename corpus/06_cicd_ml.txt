@@ -1,0 +1,13 @@
+CI/CD for Machine Learning
+
+CI/CD stands for Continuous Integration and Continuous Delivery or Deployment. In traditional software, CI/CD covers code testing and deployment. In ML, the pipeline must also handle data, models, and experiments, which is sometimes called CI/CD/CT, where CT is Continuous Training.
+
+GitHub Actions, GitLab CI, Jenkins, and CircleCI are common CI/CD platforms. For ML projects, the typical pipeline stages are: lint and unit tests, data validation, model training, model evaluation against a baseline, model registration, integration tests on the served model, and deployment to staging and production environments.
+
+DVC, which stands for Data Version Control, is an open-source tool that brings Git-like versioning to large data files and ML pipelines. DVC stores file hashes in Git and the actual data in remote storage such as S3 or GCS. DVC also supports defining pipeline stages in a dvc.yaml file with explicit dependencies and outputs.
+
+Model evaluation gates are a key MLOps practice. Before a new model is deployed, automated tests verify that key metrics such as accuracy, F1, calibration, and fairness are within acceptable thresholds compared to the current production model. If the new model regresses on any guarded metric, deployment is blocked.
+
+Deployment strategies for ML include shadow deployment, where the new model receives traffic in parallel but its predictions are not returned to users; canary deployment, where a small percentage of traffic is routed to the new model; and blue-green deployment, where two identical environments are kept and traffic is switched between them.
+
+Infrastructure as Code tools such as Terraform and Pulumi are used to define cloud resources in version-controlled files. This makes ML infrastructure reproducible and auditable, and it integrates naturally with CI/CD pipelines.

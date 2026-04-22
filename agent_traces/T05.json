@@ -1,0 +1,58 @@
+{
+  "task_id": "T05",
+  "task": "What are the four main components of MLflow? Give a one-line answer.",
+  "steps": [
+    {
+      "step_idx": 0,
+      "decision_reasoning": "Retrieve information about the components of MLflow",
+      "chosen_tool": "retriever",
+      "tool_input": "MLflow components",
+      "tool_output": "[03_mlflow.txt] (score=0.628)\nMLflow for Experiment Tracking and Model Registry MLflow is an open-source platform for managing the end-to-end machine learning lifecycle. It has four main components: Tracking, Projects, Models, and Model Registry. MLflow Tracking lets data scientists log parameters, metrics, artifacts, and source code versions for each training run. Runs are organized into Experiments, and the tracking server provides a web UI to compare runs side by side. The Python API uses mlflow.log_param, mlflow.log_metric, and mlflow.log_artifact inside an mlflow.start_run context. MLflow Models is a standard packaging format for models from any ML library. A logged model includes a MLmodel file, a conda.yaml or requirements.txt for the environment, and the serialized model artifact. The format supports flavors such as sklearn, pytorch, tensorflow, xgboost,\n\n[03_mlflow.txt] (score=0.499)\ntraining code logs runs to the tracking server, the best run is registered as a new model version, the model is promoted to Staging for evaluation, then promoted to Production after passing tests. Serving code loads the Production version by name rather than by file path. MLflow integrates with cloud storage backends such as S3, GCS, and Azure Blob for artifact storage, and with relational databases such as PostgreSQL for the tracking metadata. The default backend stores everything as local files, which is convenient for development but not for team use.\n\n[03_mlflow.txt] (score=0.482)\nlibrary. A logged model includes a MLmodel file, a conda.yaml or requirements.txt for the environment, and the serialized model artifact. The format supports flavors such as sklearn, pytorch, tensorflow, xgboost, and a generic python_function flavor. The Model Registry is a centralized store for managing model lifecycle stages: None, Staging, Production, and Archived. Models are versioned automatically, and stage transitions can be guarded by approval workflows. The registry is the source of truth for which model version is currently serving production traffic. A typical MLOps workflow with MLflow looks like this: training code logs runs to the tracking server, the best run is registered as a new model version, the model is promoted to Staging for evaluation, then promoted to Production",
+      "tool_metadata": {
+        "n_results": 3,
+        "top_doc": "03_mlflow.txt",
+        "top_score": 0.628,
+        "retrieved_doc_ids": [
+          "03_mlflow.txt",
+          "03_mlflow.txt",
+          "03_mlflow.txt"
+        ]
+      },
+      "tool_latency_ms": 755.5
+    },
+    {
+      "step_idx": 1,
+      "decision_reasoning": "Compress the long passage of text into a concise bullet-point summary [auto-filled summarizer input from previous step output]",
+      "chosen_tool": "summarizer",
+      "tool_input": "[03_mlflow.txt] (score=0.628)\nMLflow for Experiment Tracking and Model Registry MLflow is an open-source platform for managing the end-to-end machine learning lifecycle. It has four main components: Tracking, Projects, Models, and Model Registry. MLflow Tracking lets data scientists log parameters, metrics, artifacts, and source code versions for each training run. Runs are organized into Experiments, and the tracking server provides a web UI to compare runs side by side. The Python API uses mlflow.log_param, mlflow.log_metric, and mlflow.log_artifact inside an mlflow.start_run context. MLflow Models is a standard packaging format for models from any ML library. A logged model includes a MLmodel file, a conda.yaml or requirements.txt for the environment, and the serialized model artifact. The format supports flavors such as sklearn, pytorch, tensorflow, xgboost,\n\n[03_mlflow.txt] (score=0.499)\ntraining code logs runs to the tracking server, the best run is registered as a new model version, the model is promoted to Staging for evaluation, then promoted to Production after passing tests. Serving code loads the Production version by name rather than by file path. MLflow integrates with cloud storage backends such as S3, GCS, and Azure Blob for artifact storage, and with relational databases such as PostgreSQL for the tracking metadata. The default backend stores everything as local files, which is convenient for development but not for team use.\n\n[03_mlflow.txt] (score=0.482)\nlibrary. A logged model includes a MLmodel file, a conda.yaml or requirements.txt for the environment, and the serialized model artifact. The format supports flavors such as sklearn, pytorch, tensorflow, xgboost, and a generic python_function flavor. The Model Registry is a centralized store for managing model lifecycle stages: None, Staging, Production, and Archived. Models are versioned automatically, and stage transitions can be guarded by approval workflows. The registry is the source of truth for which model version is currently serving production traffic. A typical MLOps workflow with MLflow looks like this: training code logs runs to the tracking server, the best run is registered as a new model version, the model is promoted to Staging for evaluation, then promoted to Production",
+      "tool_output": "- MLflow is an open-source platform for managing machine learning lifecycle.\n  - It has four main components: Tracking, Projects, Models, and Model Registry.\n  - MLflow Tracking logs parameters, metrics, artifacts, and source code versions for each training run.\n  - MLflow Models is a standard packaging format for models from various ML libraries.\n  - The Model Registry manages model lifecycle stages (None, Staging, Production, Archived) and automatically versions models.",
+      "tool_metadata": {
+        "input_chars": 2295
+      },
+      "tool_latency_ms": 173402.9
+    }
+  ],
+  "final_answer": "The four main components of MLflow are Tracking, Projects, Models, and Model Registry. Tracking logs parameters, metrics, artifacts, and source code versions for each training run. Models is a standard packaging format for models from various ML libraries. The Model Registry manages model lifecycle stages (None, Staging, Production, Archived) and automatically versions models [03_mlflow.txt].",
+  "total_latency_ms": 412448.7,
+  "success": null,
+  "category": "retriever-only",
+  "expected_tools": [
+    "retriever"
+  ],
+  "expected_docs": [
+    "03_mlflow.txt"
+  ],
+  "grade": {
+    "chosen_tools": [
+      "retriever",
+      "summarizer"
+    ],
+    "retrieved_docs": [
+      "03_mlflow.txt",
+      "03_mlflow.txt",
+      "03_mlflow.txt"
+    ],
+    "tool_choice_ok": true,
+    "retrieval_or_refusal_ok": true
+  }
+}

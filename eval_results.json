@@ -1,0 +1,443 @@
+{
+  "summary": {
+    "k": 4,
+    "n_queries": 10,
+    "macro_metrics": {
+      "precision@4": 0.25,
+      "recall@4": 1.0,
+      "hit@4": 1.0
+    },
+    "latency_ms": {
+      "retrieval": {
+        "mean": 214.5,
+        "median": 219.4,
+        "max": 400.9
+      },
+      "generation": {
+        "mean": 11340.0,
+        "median": 10379.6,
+        "max": 17772.9
+      },
+      "end_to_end": {
+        "mean": 11554.6,
+        "median": 10652.3,
+        "max": 17920.7
+      }
+    }
+  },
+  "per_query": [
+    {
+      "id": "Q1",
+      "query": "What does PSI measure in drift detection and what threshold indicates significant drift?",
+      "category": "factual",
+      "relevant_docs": [
+        "08_drift_monitoring.txt"
+      ],
+      "retrieved_docs_ranked": [
+        "08_drift_monitoring.txt",
+        "05_prometheus_grafana.txt"
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "08_drift_monitoring.txt::chunk001",
+          "score": 0.509
+        },
+        {
+          "chunk_id": "08_drift_monitoring.txt::chunk002",
+          "score": 0.413
+        },
+        {
+          "chunk_id": "08_drift_monitoring.txt::chunk000",
+          "score": 0.393
+        },
+        {
+          "chunk_id": "05_prometheus_grafana.txt::chunk001",
+          "score": 0.314
+        }
+      ],
+      "answer": "PSI (Population Stability Index) measures the degree of change between two populations in drift detection. In the provided context [08_drift_monitoring.txt], a PSI value above 0.25 indicates significant drift.",
+      "metrics": {
+        "precision@4": 0.25,
+        "recall@4": 1.0,
+        "hit@4": 1.0
+      },
+      "latency_ms": {
+        "retrieval": 16.6,
+        "generation": 11746.3,
+        "end_to_end": 11762.9
+      }
+    },
+    {
+      "id": "Q2",
+      "query": "Which Kubernetes object is used to autoscale model inference pods based on CPU or custom metrics?",
+      "category": "factual",
+      "relevant_docs": [
+        "02_kubernetes.txt"
+      ],
+      "retrieved_docs_ranked": [
+        "02_kubernetes.txt",
+        "05_prometheus_grafana.txt"
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "02_kubernetes.txt::chunk001",
+          "score": 0.711
+        },
+        {
+          "chunk_id": "02_kubernetes.txt::chunk000",
+          "score": 0.63
+        },
+        {
+          "chunk_id": "02_kubernetes.txt::chunk002",
+          "score": 0.62
+        },
+        {
+          "chunk_id": "05_prometheus_grafana.txt::chunk000",
+          "score": 0.428
+        }
+      ],
+      "answer": "Horizontal Pod Autoscaler (HPA) is used to autoscale model inference pods based on CPU, memory, or custom metrics such as request latency or queue length [02_kubernetes.txt].",
+      "metrics": {
+        "precision@4": 0.25,
+        "recall@4": 1.0,
+        "hit@4": 1.0
+      },
+      "latency_ms": {
+        "retrieval": 252.2,
+        "generation": 8601.0,
+        "end_to_end": 8853.2
+      }
+    },
+    {
+      "id": "Q3",
+      "query": "What are the four main components of MLflow?",
+      "category": "definition",
+      "relevant_docs": [
+        "03_mlflow.txt"
+      ],
+      "retrieved_docs_ranked": [
+        "03_mlflow.txt",
+        "02_kubernetes.txt"
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "03_mlflow.txt::chunk000",
+          "score": 0.53
+        },
+        {
+          "chunk_id": "03_mlflow.txt::chunk002",
+          "score": 0.476
+        },
+        {
+          "chunk_id": "03_mlflow.txt::chunk001",
+          "score": 0.447
+        },
+        {
+          "chunk_id": "02_kubernetes.txt::chunk002",
+          "score": 0.396
+        }
+      ],
+      "answer": "The four main components of MLflow are Tracking, Projects, Models, and Model Registry [03_mlflow.txt].",
+      "metrics": {
+        "precision@4": 0.25,
+        "recall@4": 1.0,
+        "hit@4": 1.0
+      },
+      "latency_ms": {
+        "retrieval": 237.7,
+        "generation": 7443.8,
+        "end_to_end": 7681.4
+      }
+    },
+    {
+      "id": "Q4",
+      "query": "What ASGI server is typically used to run a FastAPI model server in production?",
+      "category": "factual",
+      "relevant_docs": [
+        "04_fastapi.txt"
+      ],
+      "retrieved_docs_ranked": [
+        "04_fastapi.txt",
+        "03_mlflow.txt"
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "04_fastapi.txt::chunk001",
+          "score": 0.604
+        },
+        {
+          "chunk_id": "04_fastapi.txt::chunk000",
+          "score": 0.551
+        },
+        {
+          "chunk_id": "04_fastapi.txt::chunk002",
+          "score": 0.51
+        },
+        {
+          "chunk_id": "03_mlflow.txt::chunk002",
+          "score": 0.402
+        }
+      ],
+      "answer": "The ASGI server typically used to run a FastAPI model server in production is Uvicorn [04_fastapi.txt].",
+      "metrics": {
+        "precision@4": 0.25,
+        "recall@4": 1.0,
+        "hit@4": 1.0
+      },
+      "latency_ms": {
+        "retrieval": 212.4,
+        "generation": 8723.3,
+        "end_to_end": 8935.7
+      }
+    },
+    {
+      "id": "Q5",
+      "query": "What is point-in-time correctness in a feature store and why does it matter?",
+      "category": "definition",
+      "relevant_docs": [
+        "07_feature_stores.txt"
+      ],
+      "retrieved_docs_ranked": [
+        "07_feature_stores.txt",
+        "08_drift_monitoring.txt"
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "07_feature_stores.txt::chunk001",
+          "score": 0.459
+        },
+        {
+          "chunk_id": "07_feature_stores.txt::chunk000",
+          "score": 0.456
+        },
+        {
+          "chunk_id": "07_feature_stores.txt::chunk002",
+          "score": 0.375
+        },
+        {
+          "chunk_id": "08_drift_monitoring.txt::chunk002",
+          "score": 0.299
+        }
+      ],
+      "answer": "Point-in-time correctness in a feature store refers to the ability to retrieve the exact feature value as it was at a specific moment in time, typically the time of a label event during training data generation. This is crucial because it prevents data leakage, where future information accidentally leaks into the training set, which can negatively impact model performance [07_feature_stores.txt].",
+      "metrics": {
+        "precision@4": 0.25,
+        "recall@4": 1.0,
+        "hit@4": 1.0
+      },
+      "latency_ms": {
+        "retrieval": 400.9,
+        "generation": 11443.0,
+        "end_to_end": 11843.9
+      }
+    },
+    {
+      "id": "Q6",
+      "query": "Which Prometheus metric type should be used to track request latency?",
+      "category": "factual",
+      "relevant_docs": [
+        "05_prometheus_grafana.txt"
+      ],
+      "retrieved_docs_ranked": [
+        "05_prometheus_grafana.txt",
+        "04_fastapi.txt"
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "05_prometheus_grafana.txt::chunk001",
+          "score": 0.722
+        },
+        {
+          "chunk_id": "05_prometheus_grafana.txt::chunk000",
+          "score": 0.691
+        },
+        {
+          "chunk_id": "05_prometheus_grafana.txt::chunk002",
+          "score": 0.66
+        },
+        {
+          "chunk_id": "04_fastapi.txt::chunk002",
+          "score": 0.571
+        }
+      ],
+      "answer": "Histogram is the Prometheus metric type that should be used to track request latency [05_prometheus_grafana.txt].",
+      "metrics": {
+        "precision@4": 0.25,
+        "recall@4": 1.0,
+        "hit@4": 1.0
+      },
+      "latency_ms": {
+        "retrieval": 243.9,
+        "generation": 7926.4,
+        "end_to_end": 8170.3
+      }
+    },
+    {
+      "id": "Q7",
+      "query": "How do canary deployments and shadow deployments differ when releasing a new ML model?",
+      "category": "multi-hop",
+      "relevant_docs": [
+        "06_cicd_ml.txt"
+      ],
+      "retrieved_docs_ranked": [
+        "06_cicd_ml.txt",
+        "02_kubernetes.txt",
+        "03_mlflow.txt"
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "06_cicd_ml.txt::chunk002",
+          "score": 0.616
+        },
+        {
+          "chunk_id": "06_cicd_ml.txt::chunk001",
+          "score": 0.493
+        },
+        {
+          "chunk_id": "02_kubernetes.txt::chunk002",
+          "score": 0.454
+        },
+        {
+          "chunk_id": "03_mlflow.txt::chunk001",
+          "score": 0.434
+        }
+      ],
+      "answer": "Canary deployments and shadow deployments are both strategies used in MLOps for releasing a new ML model, but they differ in how the new model's predictions are handled. In a canary deployment [06_cicd_ml.txt], a small percentage of traffic is routed to the new model while the remaining traffic continues to be served by the current production model. This allows for monitoring the performance of the new model against the old one before fully deploying it. On the other hand, in a shadow deployment [06_cicd_ml.txt], the new model receives traffic in parallel with the current production model, but its predictions are not returned to users. This allows for evaluating the new model's performance without affecting the user experience.",
+      "metrics": {
+        "precision@4": 0.25,
+        "recall@4": 1.0,
+        "hit@4": 1.0
+      },
+      "latency_ms": {
+        "retrieval": 213.4,
+        "generation": 14470.3,
+        "end_to_end": 14683.8
+      }
+    },
+    {
+      "id": "Q8",
+      "query": "If I want to monitor a FastAPI model server with Prometheus, what library and metric types would I use?",
+      "category": "cross-doc",
+      "relevant_docs": [
+        "04_fastapi.txt",
+        "05_prometheus_grafana.txt"
+      ],
+      "retrieved_docs_ranked": [
+        "05_prometheus_grafana.txt",
+        "04_fastapi.txt"
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "05_prometheus_grafana.txt::chunk000",
+          "score": 0.696
+        },
+        {
+          "chunk_id": "04_fastapi.txt::chunk002",
+          "score": 0.662
+        },
+        {
+          "chunk_id": "05_prometheus_grafana.txt::chunk001",
+          "score": 0.589
+        },
+        {
+          "chunk_id": "04_fastapi.txt::chunk001",
+          "score": 0.564
+        }
+      ],
+      "answer": "To monitor a FastAPI model server with Prometheus, you would use the `prometheus-fastapi-instrumentator` package [04_fastapi.txt] for adding standard HTTP metrics. The core metric types in Prometheus that are typically used for ML services include Counter (for total requests served), Gauge (for values like memory usage), Histogram (for tracking request latency), and custom metrics added with the `prometheus_client` library [05_prometheus_grafana.txt]. These metrics can help track request rate, request latency at p50/p95/p99, error rate, model prediction distribution, input feature drift, GPU/CPU utilization, and more.",
+      "metrics": {
+        "precision@4": 0.5,
+        "recall@4": 1.0,
+        "hit@4": 1.0
+      },
+      "latency_ms": {
+        "retrieval": 194.9,
+        "generation": 15957.2,
+        "end_to_end": 16152.1
+      }
+    },
+    {
+      "id": "Q9",
+      "query": "What is the best hyperparameter optimizer for transformer pretraining on TPU pods?",
+      "category": "out-of-scope",
+      "relevant_docs": [],
+      "retrieved_docs_ranked": [
+        "02_kubernetes.txt",
+        "06_cicd_ml.txt",
+        "04_fastapi.txt"
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "02_kubernetes.txt::chunk001",
+          "score": 0.354
+        },
+        {
+          "chunk_id": "02_kubernetes.txt::chunk000",
+          "score": 0.285
+        },
+        {
+          "chunk_id": "06_cicd_ml.txt::chunk001",
+          "score": 0.262
+        },
+        {
+          "chunk_id": "04_fastapi.txt::chunk001",
+          "score": 0.258
+        }
+      ],
+      "answer": "I don't have enough information in the provided context to answer that. The context does not mention any specific hyperparameter optimizers for transformer pretraining on TPU pods.",
+      "metrics": {
+        "precision@4": 0.0,
+        "recall@4": 1.0,
+        "hit@4": 1.0
+      },
+      "latency_ms": {
+        "retrieval": 225.5,
+        "generation": 9316.3,
+        "end_to_end": 9541.8
+      }
+    },
+    {
+      "id": "Q10",
+      "query": "How can I package my ML app so it runs the same on my laptop and on a production server?",
+      "category": "paraphrased",
+      "relevant_docs": [
+        "01_docker.txt"
+      ],
+      "retrieved_docs_ranked": [
+        "02_kubernetes.txt",
+        "03_mlflow.txt",
+        "01_docker.txt",
+        "06_cicd_ml.txt"
+      ],
+      "retrieved_chunks": [
+        {
+          "chunk_id": "02_kubernetes.txt::chunk002",
+          "score": 0.39
+        },
+        {
+          "chunk_id": "03_mlflow.txt::chunk002",
+          "score": 0.366
+        },
+        {
+          "chunk_id": "01_docker.txt::chunk000",
+          "score": 0.36
+        },
+        {
+          "chunk_id": "06_cicd_ml.txt::chunk002",
+          "score": 0.359
+        }
+      ],
+      "answer": "To package your ML app in a way that ensures it runs consistently both on your laptop and on a production server, you can use Docker [01_docker.txt]. A Dockerfile is used to build a container image for your application, which includes all the necessary dependencies. This approach eliminates the \"it works on my machine\" problem by creating portable, isolated units called containers.\n\nFor ML workloads, a typical Dockerfile starts from a Python base image such as python:3.11-slim, copies a requirements.txt file, runs pip install, and copies the model artifacts and serving code [01_docker.txt]. This ensures that your application has the same environment on both your laptop and production server.",
+      "metrics": {
+        "precision@4": 0.25,
+        "recall@4": 1.0,
+        "hit@4": 1.0
+      },
+      "latency_ms": {
+        "retrieval": 147.7,
+        "generation": 17772.9,
+        "end_to_end": 17920.7
+      }
+    }
+  ]
+}

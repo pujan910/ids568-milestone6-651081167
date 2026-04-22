@@ -1,0 +1,68 @@
+{
+  "task_id": "T08",
+  "task": "I want to package my ML app so it runs the same everywhere. What tool should I use and why?",
+  "steps": [
+    {
+      "step_idx": 0,
+      "decision_reasoning": "To find out which tool can help package an ML app for portability across different environments.",
+      "chosen_tool": "retriever",
+      "tool_input": "ML app packaging for portability",
+      "tool_output": "[02_kubernetes.txt] (score=0.434)\nML deployment manifest specifies the container image, resource requests and limits for CPU/memory/GPU, environment variables, liveness and readiness probes, and a Service to expose the model. KServe and Seldon Core are Kubernetes-native model serving frameworks that add ML-specific features such as canary rollouts, A/B testing, multi-model serving, and standardized inference protocols on top of base Kubernetes.\n\n[01_docker.txt] (score=0.416)\nused to spin up a model server, a database, a vector store, and a monitoring container together with a single \"docker compose up\" command. Best practices for ML containers include pinning base image versions, using multi-stage builds to keep images small, running as a non-root user, and never baking secrets or large datasets directly into the image.\n\n[01_docker.txt] (score=0.405)\nDockerfile starts from a Python base image such as python:3.11-slim, copies a requirements.txt, runs pip install, and copies the model artifacts and serving code. GPU workloads use NVIDIA's CUDA base images such as nvidia/cuda:12.2.0-runtime-ubuntu22.04. Docker images are layered and cached, which means rebuilds are fast when only application code changes. The recommended pattern is to copy and install dependencies before copying source code, so that dependency layers stay cached across builds. Docker Compose is a tool for defining multi-container applications using a YAML file. In ML stacks it is commonly used to spin up a model server, a database, a vector store, and a monitoring container together with a single \"docker compose up\" command. Best practices for ML containers include",
+      "tool_metadata": {
+        "n_results": 3,
+        "top_doc": "02_kubernetes.txt",
+        "top_score": 0.434,
+        "retrieved_doc_ids": [
+          "02_kubernetes.txt",
+          "01_docker.txt",
+          "01_docker.txt"
+        ]
+      },
+      "tool_latency_ms": 759.2
+    },
+    {
+      "step_idx": 1,
+      "decision_reasoning": "[fallback] could not parse planner output (Expecting value: line 1 column 37 (char 36)); defaulting to retriever",
+      "chosen_tool": "retriever",
+      "tool_input": "I want to package my ML app so it runs the same everywhere. What tool should I use and why?",
+      "tool_output": "[03_mlflow.txt] (score=0.457)\nMLflow for Experiment Tracking and Model Registry MLflow is an open-source platform for managing the end-to-end machine learning lifecycle. It has four main components: Tracking, Projects, Models, and Model Registry. MLflow Tracking lets data scientists log parameters, metrics, artifacts, and source code versions for each training run. Runs are organized into Experiments, and the tracking server provides a web UI to compare runs side by side. The Python API uses mlflow.log_param, mlflow.log_metric, and mlflow.log_artifact inside an mlflow.start_run context. MLflow Models is a standard packaging format for models from any ML library. A logged model includes a MLmodel file, a conda.yaml or requirements.txt for the environment, and the serialized model artifact. The format supports flavors such as sklearn, pytorch, tensorflow, xgboost,\n\n[03_mlflow.txt] (score=0.421)\ntraining code logs runs to the tracking server, the best run is registered as a new model version, the model is promoted to Staging for evaluation, then promoted to Production after passing tests. Serving code loads the Production version by name rather than by file path. MLflow integrates with cloud storage backends such as S3, GCS, and Azure Blob for artifact storage, and with relational databases such as PostgreSQL for the tracking metadata. The default backend stores everything as local files, which is convenient for development but not for team use.\n\n[02_kubernetes.txt] (score=0.417)\nML deployment manifest specifies the container image, resource requests and limits for CPU/memory/GPU, environment variables, liveness and readiness probes, and a Service to expose the model. KServe and Seldon Core are Kubernetes-native model serving frameworks that add ML-specific features such as canary rollouts, A/B testing, multi-model serving, and standardized inference protocols on top of base Kubernetes.",
+      "tool_metadata": {
+        "n_results": 3,
+        "top_doc": "03_mlflow.txt",
+        "top_score": 0.457,
+        "retrieved_doc_ids": [
+          "03_mlflow.txt",
+          "03_mlflow.txt",
+          "02_kubernetes.txt"
+        ]
+      },
+      "tool_latency_ms": 659.9
+    }
+  ],
+  "final_answer": "To package your ML app for consistent performance across different environments, Docker and Docker Compose are recommended tools. They allow you to create a container image that includes all dependencies and model artifacts, ensuring the same environment is used everywhere. Additionally, best practices such as pinning base image versions, using multi-stage builds, and never baking secrets or large datasets directly into the image should be followed for optimal results [01_docker.txt]. However, if you're working with Kubernetes, KServe and Seldon Core can provide additional ML-specific features like canary rollouts, A/B testing, and multi-model serving [02_kubernetes.txt]. For tracking experiments and managing models throughout the entire lifecycle, consider using MLflow [03_mlflow.txt].",
+  "total_latency_ms": 398427.1,
+  "success": null,
+  "category": "paraphrased",
+  "expected_tools": [
+    "retriever"
+  ],
+  "expected_docs": [
+    "01_docker.txt"
+  ],
+  "grade": {
+    "chosen_tools": [
+      "retriever",
+      "retriever"
+    ],
+    "retrieved_docs": [
+      "02_kubernetes.txt",
+      "01_docker.txt",
+      "01_docker.txt",
+      "03_mlflow.txt",
+      "03_mlflow.txt",
+      "02_kubernetes.txt"
+    ],
+    "tool_choice_ok": true,
+    "retrieval_or_refusal_ok": true
+  }
+}

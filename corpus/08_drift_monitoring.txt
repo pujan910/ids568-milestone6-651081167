@@ -1,0 +1,15 @@
+Data Drift and Model Monitoring
+
+Once a model is deployed, its performance can degrade over time due to changes in the underlying data, a phenomenon known as drift. There are three main types of drift: data drift, concept drift, and label drift.
+
+Data drift, also called covariate shift, occurs when the distribution of input features changes between training and production. For example, a fraud detection model trained before a new payment method launches may see very different transaction patterns afterward. Data drift does not necessarily mean the model is wrong, but it is a strong signal to investigate.
+
+Concept drift occurs when the relationship between inputs and the target variable changes. The classic example is fraudster behavior evolving in response to detection systems. Concept drift directly degrades model accuracy and usually requires retraining on fresh labels.
+
+Statistical tests for drift detection include the Kolmogorov-Smirnov test for continuous features, the Chi-squared test for categorical features, and Population Stability Index, or PSI, which is widely used in credit risk modeling. PSI values below 0.1 typically indicate no significant change, 0.1 to 0.25 indicates moderate change, and above 0.25 indicates significant drift.
+
+Open-source monitoring tools include Evidently AI, which generates HTML reports comparing reference and current data; WhyLabs, which provides a hosted observability platform with an open-source profiling library called whylogs; and Arize Phoenix, focused on LLM observability.
+
+A production monitoring stack typically tracks four layers: system metrics such as CPU and latency through Prometheus, data quality metrics such as missing rates and schema violations, drift metrics on input features and predictions, and ground-truth performance metrics once labels become available, often with significant delay.
+
+Retraining triggers can be schedule-based such as weekly, performance-based such as accuracy below 0.85 for two days, or drift-based such as PSI above 0.25 on key features. The choice depends on label availability and cost of retraining.

@@ -1,0 +1,58 @@
+{
+  "task_id": "T06",
+  "task": "Which Prometheus metric type is standard for tracking request latency?",
+  "steps": [
+    {
+      "step_idx": 0,
+      "decision_reasoning": "Retrieve information about Prometheus metrics for request latency",
+      "chosen_tool": "retriever",
+      "tool_input": "Prometheus metrics for tracking request latency",
+      "tool_output": "[05_prometheus_grafana.txt] (score=0.729)\na monotonically increasing value such as total requests served. Gauge is a value that can go up and down such as memory usage. Histogram samples observations into buckets and is the standard way to track request latency. Summary is similar to Histogram but computes quantiles client-side. For ML services, the metrics typically tracked include request rate, request latency at p50/p95/p99, error rate, model prediction distribution, input feature drift, and GPU/CPU utilization. Custom metrics for prediction confidence, batch size, and model version are added with the prometheus_client library. PromQL is the query language used to slice and aggregate metrics. A common query for p95 latency over five minutes is histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])). PromQL supports rate, sum, avg, by, and many other operators.\n\n[05_prometheus_grafana.txt] (score=0.711)\nPrometheus and Grafana for ML Monitoring Prometheus is an open-source monitoring system that collects time-series metrics by scraping HTTP endpoints. It was originally built at SoundCloud and is now a graduated CNCF project. Grafana is the dominant open-source dashboarding tool used to visualize Prometheus data. Prometheus uses a pull model: the Prometheus server periodically scrapes a /metrics endpoint exposed by each target service. Targets are discovered statically through configuration or dynamically through service discovery integrations with Kubernetes, Consul, and others. There are four core metric types in Prometheus. Counter is a monotonically increasing value such as total requests served. Gauge is a value that can go up and down such as memory usage. Histogram samples observations into buckets and is\n\n[05_prometheus_grafana.txt] (score=0.684)\nquery language used to slice and aggregate metrics. A common query for p95 latency over five minutes is histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])). PromQL supports rate, sum, avg, by, and many other operators. Alertmanager is the companion component that handles alerts fired by Prometheus rules. Alerts can be routed to Slack, PagerDuty, email, or webhooks based on labels and severity. For ML systems, common alert conditions include latency above SLO, error rate above threshold, and significant drops in prediction confidence.",
+      "tool_metadata": {
+        "n_results": 3,
+        "top_doc": "05_prometheus_grafana.txt",
+        "top_score": 0.729,
+        "retrieved_doc_ids": [
+          "05_prometheus_grafana.txt",
+          "05_prometheus_grafana.txt",
+          "05_prometheus_grafana.txt"
+        ]
+      },
+      "tool_latency_ms": 786.2
+    },
+    {
+      "step_idx": 1,
+      "decision_reasoning": "To determine the standard Prometheus metric type for tracking request latency, we need to summarize the information about different types of metrics in the retrieved text. [auto-filled summarizer input from previous step output]",
+      "chosen_tool": "summarizer",
+      "tool_input": "[05_prometheus_grafana.txt] (score=0.729)\na monotonically increasing value such as total requests served. Gauge is a value that can go up and down such as memory usage. Histogram samples observations into buckets and is the standard way to track request latency. Summary is similar to Histogram but computes quantiles client-side. For ML services, the metrics typically tracked include request rate, request latency at p50/p95/p99, error rate, model prediction distribution, input feature drift, and GPU/CPU utilization. Custom metrics for prediction confidence, batch size, and model version are added with the prometheus_client library. PromQL is the query language used to slice and aggregate metrics. A common query for p95 latency over five minutes is histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])). PromQL supports rate, sum, avg, by, and many other operators.\n\n[05_prometheus_grafana.txt] (score=0.711)\nPrometheus and Grafana for ML Monitoring Prometheus is an open-source monitoring system that collects time-series metrics by scraping HTTP endpoints. It was originally built at SoundCloud and is now a graduated CNCF project. Grafana is the dominant open-source dashboarding tool used to visualize Prometheus data. Prometheus uses a pull model: the Prometheus server periodically scrapes a /metrics endpoint exposed by each target service. Targets are discovered statically through configuration or dynamically through service discovery integrations with Kubernetes, Consul, and others. There are four core metric types in Prometheus. Counter is a monotonically increasing value such as total requests served. Gauge is a value that can go up and down such as memory usage. Histogram samples observations into buckets and is\n\n[05_prometheus_grafana.txt] (score=0.684)\nquery language used to slice and aggregate metrics. A common query for p95 latency over five minutes is histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])). PromQL supports rate, sum, avg, by, and many other operators. Alertmanager is the companion component that handles alerts fired by Prometheus rules. Alerts can be routed to Slack, PagerDuty, email, or webhooks based on labels and severity. For ML systems, common alert conditions include latency above SLO, error rate above threshold, and significant drops in prediction confidence.",
+      "tool_output": "- Prometheus is an open-source monitoring system that collects time-series metrics by scraping HTTP endpoints.\n- Grafana is used to visualize Prometheus data.\n- Four core metric types in Prometheus include Counter (monotonically increasing), Gauge (value that can go up and down), Histogram (samples observations into buckets, standard for tracking request latency), and Summary (computes quantiles client-side).\n- For Machine Learning (ML) systems, common metrics tracked are request rate, request latency at p50/p95/p99, error rate, model prediction distribution, input feature drift, GPU/CPU utilization.\n- Custom metrics for prediction confidence, batch size, and model version can be added with the prometheus_client library.\n- PromQL is the query language used to slice and aggregate metrics, with support for rate, sum, avg, by, and other operators.\n- Alertmanager handles alerts fired by Prometheus rules, rout",
+      "tool_metadata": {
+        "input_chars": 2362
+      },
+      "tool_latency_ms": 298718.9
+    }
+  ],
+  "final_answer": "The standard metric type in Prometheus for tracking request latency is Histogram. This is based on the evidence that states \"Histogram samples observations into buckets and is the standard way to track request latency.\" [05_prometheus_grafana.txt] (score=0.711)",
+  "total_latency_ms": 579608.9,
+  "success": null,
+  "category": "retriever-only",
+  "expected_tools": [
+    "retriever"
+  ],
+  "expected_docs": [
+    "05_prometheus_grafana.txt"
+  ],
+  "grade": {
+    "chosen_tools": [
+      "retriever",
+      "summarizer"
+    ],
+    "retrieved_docs": [
+      "05_prometheus_grafana.txt",
+      "05_prometheus_grafana.txt",
+      "05_prometheus_grafana.txt"
+    ],
+    "tool_choice_ok": true,
+    "retrieval_or_refusal_ok": true
+  }
+}
